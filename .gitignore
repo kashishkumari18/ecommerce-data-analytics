@@ -11,8 +11,10 @@ venv/
 dist/
 build/
 
-# Data files (large)
+# Data files (large — not committed to GitHub)
 data/raw/online_retail_ii.csv
+data/raw/online_retail_ii.zip
+data/raw/online_retail_II.xlsx
 data/raw/online_retail_cleaned.csv
 data/raw/rfm_data.csv
 
