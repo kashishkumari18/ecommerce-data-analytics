@@ -1,0 +1,414 @@
+{
+  "summary": {
+    "total_sales": 2297200.86,
+    "total_orders": 5009,
+    "total_profit": 286397.02,
+    "total_customers": 793,
+    "avg_order_value": 458.61,
+    "profit_margin": 12.5
+  },
+  "category_sales": {
+    "labels": [
+      "Technology",
+      "Furniture",
+      "Office Supplies"
+    ],
+    "sales": [
+      836154.03,
+      741999.8,
+      719047.03
+    ],
+    "profit": [
+      145454.95,
+      18451.27,
+      122490.8
+    ]
+  },
+  "sub_category_sales": {
+    "labels": [
+      "Phones",
+      "Chairs",
+      "Storage",
+      "Tables",
+      "Binders",
+      "Machines",
+      "Accessories",
+      "Copiers",
+      "Bookcases",
+      "Appliances"
+    ],
+    "values": [
+      330007.05,
+      328449.1,
+      223843.61,
+      206965.53,
+      203412.73,
+      189238.63,
+      167380.32,
+      149528.03,
+      114880.0,
+      107532.16
+    ]
+  },
+  "monthly_trend": {
+    "labels": [
+      "2015-01",
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03",
+      "2016-04",
+      "2016-05",
+      "2016-06",
+      "2016-07",
+      "2016-08",
+      "2016-09",
+      "2016-10",
+      "2016-11",
+      "2016-12",
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09",
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01",
+      "2018-02",
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "values": [
+      14236.9,
+      4519.89,
+      55691.01,
+      28295.35,
+      23648.29,
+      34595.13,
+      33946.39,
+      27909.47,
+      81777.35,
+      31453.39,
+      78628.72,
+      69545.62,
+      18174.08,
+      11951.41,
+      38726.25,
+      34195.21,
+      30131.69,
+      24797.29,
+      28765.33,
+      36898.33,
+      64595.92,
+      31404.92,
+      75972.56,
+      74919.52,
+      18542.49,
+      22978.81,
+      51715.88,
+      38750.04,
+      56987.73,
+      40344.53,
+      39261.96,
+      31115.37,
+      73410.02,
+      59687.75,
+      79411.97,
+      96999.04,
+      43971.37,
+      20301.13,
+      58872.35,
+      36521.54,
+      44261.11,
+      52981.73,
+      45264.42,
+      63120.89,
+      87866.65,
+      77776.92,
+      118447.82,
+      83829.32
+    ]
+  },
+  "region_sales": {
+    "labels": [
+      "West",
+      "East",
+      "Central",
+      "South"
+    ],
+    "values": [
+      725457.82,
+      678781.24,
+      501239.89,
+      391721.9
+    ]
+  },
+  "region_profit": {
+    "labels": [
+      "West",
+      "East",
+      "Central",
+      "South"
+    ],
+    "sales": [
+      725457.82,
+      678781.24,
+      501239.89,
+      391721.91
+    ],
+    "profit": [
+      108418.45,
+      91522.78,
+      39706.36,
+      46749.43
+    ]
+  },
+  "yoy_sales": {
+    "labels": [
+      "2015",
+      "2016",
+      "2017",
+      "2018"
+    ],
+    "values": [
+      484247.5,
+      470532.51,
+      609205.6,
+      733215.26
+    ]
+  },
+  "quarterly_trends": {
+    "quarters": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "series": {
+      "2015": [
+        74447.8,
+        86538.76,
+        143633.21,
+        179627.73
+      ],
+      "2016": [
+        68851.74,
+        89124.19,
+        130259.58,
+        182297.01
+      ],
+      "2017": [
+        93237.18,
+        136082.3,
+        143787.36,
+        236098.75
+      ],
+      "2018": [
+        123144.86,
+        133764.37,
+        196251.96,
+        280054.07
+      ]
+    }
+  },
+  "rfm_segments": {
+    "labels": [
+      "Loyal Customers",
+      "At Risk",
+      "Potential Loyalists",
+      "Champions",
+      "Lost"
+    ],
+    "counts": [
+      254,
+      194,
+      141,
+      124,
+      80
+    ],
+    "revenue": {
+      "Loyal Customers": 982820.75,
+      "Champions": 647434.98,
+      "Potential Loyalists": 350247.54,
+      "At Risk": 265901.46,
+      "Lost": 50796.13
+    }
+  },
+  "discount_profit": {
+    "labels": [
+      "0-10%",
+      "10-20%",
+      "20-30%",
+      "30-40%",
+      "40-50%",
+      "50%+"
+    ],
+    "values": [
+      67.46,
+      24.74,
+      -45.68,
+      -109.22,
+      -298.7,
+      -89.44
+    ]
+  },
+  "profit_margin_sub": {
+    "labels": [
+      "Labels",
+      "Paper",
+      "Envelopes",
+      "Copiers",
+      "Fasteners",
+      "Accessories",
+      "Art",
+      "Appliances",
+      "Binders",
+      "Furnishings",
+      "Phones",
+      "Storage",
+      "Chairs",
+      "Machines",
+      "Supplies",
+      "Bookcases",
+      "Tables"
+    ],
+    "values": [
+      44.4,
+      43.4,
+      42.3,
+      37.2,
+      31.4,
+      25.1,
+      24.1,
+      16.9,
+      14.9,
+      14.2,
+      13.5,
+      9.5,
+      8.1,
+      1.8,
+      -2.5,
+      -3.0,
+      -8.6
+    ]
+  },
+  "top_customers": {
+    "labels": [
+      "Sean Miller",
+      "Tamara Chand",
+      "Raymond Buch",
+      "Tom Ashbrook",
+      "Adrian Barton",
+      "Ken Lonsdale",
+      "Sanjit Chand",
+      "Hunter Lopez",
+      "Sanjit Engle",
+      "Christopher Conant"
+    ],
+    "values": [
+      25043.05,
+      19052.22,
+      15117.34,
+      14595.62,
+      14473.57,
+      14175.23,
+      14142.33,
+      12873.3,
+      12209.44,
+      12129.07
+    ]
+  },
+  "state_sales": {
+    "labels": [
+      "California",
+      "New York",
+      "Texas",
+      "Washington",
+      "Pennsylvania",
+      "Florida",
+      "Illinois",
+      "Ohio",
+      "Michigan",
+      "Virginia",
+      "North Carolina",
+      "Indiana",
+      "Georgia",
+      "Kentucky",
+      "New Jersey"
+    ],
+    "values": [
+      457687.63,
+      310876.27,
+      170188.05,
+      138641.27,
+      116511.91,
+      89473.71,
+      80166.1,
+      78258.14,
+      76269.61,
+      70636.72,
+      55603.16,
+      53555.36,
+      49095.84,
+      36591.75,
+      35764.31
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Cut Discounts > 20%",
+      "detail": "Data shows discounts above 20% consistently generate negative profit. Capping discounts at 20% could recover an estimated $50K+ in annual profit."
+    },
+    {
+      "title": "Double Down on Technology & Furniture",
+      "detail": "Technology has the highest sales ($836K) and strong margin. Furniture drives volume. Expand product catalog in these categories to increase revenue."
+    },
+    {
+      "title": "Win Back 'At Risk' & 'Lost' Customers",
+      "detail": "RFM analysis identified a significant 'At Risk' segment. Launch targeted re-engagement email campaigns with personalized offers to recapture these customers."
+    },
+    {
+      "title": "Invest in Champions & Loyal Customers",
+      "detail": "Champions generate the highest revenue per customer. Introduce a VIP loyalty program with exclusive early access, free shipping, and rewards to retain them."
+    },
+    {
+      "title": "Capitalize on Q4 Seasonality",
+      "detail": "Q4 (Oct\u2013Dec) is consistently the highest sales quarter across all years. Increase inventory, run aggressive promotions, and boost ad spend in Q4."
+    },
+    {
+      "title": "Fix the Tables Sub-Category",
+      "detail": "Tables has the worst profit margin (deeply negative). Either renegotiate supplier costs, adjust pricing, or discontinue low-margin SKUs."
+    },
+    {
+      "title": "Expand in the South & Central Regions",
+      "detail": "West leads in sales but South and Central show growth potential. Increase regional marketing spend and distribution capacity in these areas."
+    },
+    {
+      "title": "Promote Standard Class Shipping",
+      "detail": "Standard Class handles the most orders but customers still prefer faster options. Offer free Standard Class shipping above a threshold to increase average order value."
+    }
+  ]
+}

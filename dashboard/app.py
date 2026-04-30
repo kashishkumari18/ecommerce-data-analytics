@@ -4,6 +4,8 @@ app.py — E-Commerce Sales Analytics Dashboard
 Interactive Plotly Dash dashboard with 5 analysis pages.
 Uses real UCI Online Retail II data (UK online retailer 2009-2011).
 
+Compatible with Plotly 6.x and Dash 3.x.
+
 Run with: python dashboard/app.py
 Open at:  http://localhost:8050
 """
@@ -21,45 +23,44 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROC_DIR = os.path.join(BASE_DIR, "data", "processed")
 
 # ── Colours ───────────────────────────────────────────────────────────────────
-BG_DARK       = "#0d1117"
-BG_CARD       = "#161b22"
-BG_CARD2      = "#1c2333"
-BLUE          = "#58a6ff"
-GREEN         = "#3fb950"
-PURPLE        = "#bc8cff"
-ORANGE        = "#f78166"
-YELLOW        = "#e3b341"
-TEXT          = "#e6edf3"
-MUTED         = "#8b949e"
-BORDER        = "#30363d"
-PALETTE       = [BLUE, GREEN, PURPLE, ORANGE, YELLOW,
-                 "#79c0ff", "#56d364", "#d2a8ff", "#ffa198", "#ffd700"]
-FONT          = "Inter, sans-serif"
+BG_DARK  = "#0d1117"
+BG_CARD  = "#161b22"
+BG_CARD2 = "#1c2333"
+BLUE     = "#58a6ff"
+GREEN    = "#3fb950"
+PURPLE   = "#bc8cff"
+ORANGE   = "#f78166"
+YELLOW   = "#e3b341"
+TEXT     = "#e6edf3"
+MUTED    = "#8b949e"
+BORDER   = "#30363d"
+FONT     = "Inter, sans-serif"
+PALETTE  = [BLUE, GREEN, PURPLE, ORANGE, YELLOW,
+            "#79c0ff", "#56d364", "#d2a8ff", "#ffa198", "#ffd700"]
+
+AXIS_STYLE = dict(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0,
+                  zerolinecolor=BORDER)
+BASE_LAYOUT = dict(
+    paper_bgcolor=BG_CARD,
+    plot_bgcolor=BG_CARD,
+    font=dict(color=TEXT, family=FONT),
+    colorway=PALETTE,
+    legend=dict(bgcolor=BG_CARD2, bordercolor=BORDER, borderwidth=1),
+    hovermode="closest",
+    margin=dict(l=55, r=25, t=55, b=45),
+)
 
 
-def theme(fig, title="", height=340, margin=None, extra_xaxis=None, extra_yaxis=None):
-    """Apply consistent dark theme to any Plotly figure."""
-    if margin is None:
-        margin = dict(l=55, r=25, t=55, b=45)
-    fig.update_layout(
-        paper_bgcolor=BG_CARD,
-        plot_bgcolor=BG_CARD,
-        font=dict(color=TEXT, family=FONT),
-        title=dict(text=title, font=dict(size=15, color=TEXT)),
-        colorway=PALETTE,
-        height=height,
-        margin=margin,
-        legend=dict(bgcolor=BG_CARD2, bordercolor=BORDER, borderwidth=1),
-        hovermode="closest",
-    )
-    xaxis_cfg = dict(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
-    if extra_xaxis:
-        xaxis_cfg.update(extra_xaxis)
-    yaxis_cfg = dict(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
-    if extra_yaxis:
-        yaxis_cfg.update(extra_yaxis)
-    fig.update_xaxes(**xaxis_cfg)
-    fig.update_yaxes(**yaxis_cfg)
+def apply_theme(fig, title="", height=340, margin=None):
+    """Apply dark theme to a figure. Safe for Plotly 6.x."""
+    layout = dict(BASE_LAYOUT)
+    layout["title"] = dict(text=title, font=dict(size=15, color=TEXT))
+    layout["height"] = height
+    if margin:
+        layout["margin"] = margin
+    fig.update_layout(**layout)
+    fig.update_xaxes(**AXIS_STYLE)
+    fig.update_yaxes(**AXIS_STYLE)
     return fig
 
 
@@ -68,7 +69,7 @@ def load_data():
     needed = ["monthly_sales.csv", "product_sales.csv", "country_sales.csv",
               "customer_rfm.csv", "hourly_trends.csv", "summary_kpis.csv"]
     if any(not os.path.exists(os.path.join(PROC_DIR, f)) for f in needed):
-        print("[INFO] Running data pipeline...")
+        print("[INFO] Running data pipeline first...")
         sys.path.insert(0, os.path.join(BASE_DIR, "src"))
         from export_for_powerbi import main as run_pipeline
         run_pipeline()
@@ -82,7 +83,6 @@ def load_data():
     )
 
 monthly, products, country, rfm, hourly, kpis = load_data()
-
 
 def kv(name):
     r = kpis[kpis["KPI"] == name]
@@ -105,15 +105,20 @@ def chart_revenue_trend():
         marker=dict(size=6),
         fill="tozeroy", fillcolor="rgba(88,166,255,0.10)",
     ))
-    fig = theme(fig, "Monthly Revenue & Orders", height=320,
-                margin=dict(l=55, r=65, t=55, b=45),
-                extra_yaxis=dict(title="Revenue (£)"))
     fig.update_layout(
-        yaxis2=dict(title="Orders", overlaying="y", side="right",
-                    gridcolor=BORDER, zerolinewidth=0, showgrid=False),
+        paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
+        font=dict(color=TEXT, family=FONT),
+        colorway=PALETTE,
+        title=dict(text="Monthly Revenue & Orders", font=dict(size=15, color=TEXT)),
+        height=320,
         hovermode="x unified",
+        margin=dict(l=60, r=70, t=55, b=45),
         legend=dict(orientation="h", y=1.12, x=0,
                     bgcolor=BG_CARD2, bordercolor=BORDER, borderwidth=1),
+        yaxis=dict(title="Revenue (£)", **AXIS_STYLE),
+        yaxis2=dict(title="Orders", overlaying="y", side="right",
+                    showgrid=False, **AXIS_STYLE),
+        xaxis=dict(**AXIS_STYLE),
     )
     return fig
 
@@ -126,8 +131,15 @@ def chart_aov():
         marker=dict(size=6, color=YELLOW),
         fill="tozeroy", fillcolor="rgba(227,179,65,0.10)",
     ))
-    return theme(fig, "Average Order Value (AOV)", height=265,
-                 extra_yaxis=dict(title="AOV (£)"))
+    fig.update_layout(
+        paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
+        font=dict(color=TEXT, family=FONT),
+        title=dict(text="Average Order Value (AOV)", font=dict(size=15, color=TEXT)),
+        height=265, margin=dict(l=60, r=25, t=55, b=45),
+        yaxis=dict(title="AOV (£)", **AXIS_STYLE),
+        xaxis=dict(**AXIS_STYLE),
+    )
+    return fig
 
 
 def chart_customer_growth():
@@ -138,8 +150,15 @@ def chart_customer_growth():
         marker=dict(size=6, color=GREEN),
         fill="tozeroy", fillcolor="rgba(63,185,80,0.10)",
     ))
-    return theme(fig, "Unique Customers / Month", height=265,
-                 extra_yaxis=dict(title="Customers"))
+    fig.update_layout(
+        paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
+        font=dict(color=TEXT, family=FONT),
+        title=dict(text="Unique Customers / Month", font=dict(size=15, color=TEXT)),
+        height=265, margin=dict(l=60, r=25, t=55, b=45),
+        yaxis=dict(title="Customers", **AXIS_STYLE),
+        xaxis=dict(**AXIS_STYLE),
+    )
+    return fig
 
 
 def chart_products(n=15):
@@ -154,10 +173,16 @@ def chart_products(n=15):
         textposition="outside",
         textfont=dict(color=MUTED, size=11),
     ))
-    return theme(fig, f"Top {n} Products by Revenue",
-                 height=max(400, n * 30),
-                 margin=dict(l=305, r=90, t=55, b=40),
-                 extra_xaxis=dict(title="Revenue (£)"))
+    fig.update_layout(
+        paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
+        font=dict(color=TEXT, family=FONT),
+        title=dict(text=f"Top {n} Products by Revenue", font=dict(size=15, color=TEXT)),
+        height=max(420, n * 30),
+        margin=dict(l=310, r=95, t=55, b=40),
+        xaxis=dict(title="Revenue (£)", **AXIS_STYLE),
+        yaxis=dict(**AXIS_STYLE),
+    )
+    return fig
 
 
 def chart_country_map():
@@ -191,9 +216,15 @@ def chart_country_bar(top_n=10):
         textposition="outside",
         textfont=dict(color=MUTED, size=11),
     ))
-    return theme(fig, f"Top {top_n} Countries by Revenue", height=330,
-                 extra_yaxis=dict(title="Revenue (£)"),
-                 margin=dict(l=55, r=25, t=55, b=65))
+    fig.update_layout(
+        paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
+        font=dict(color=TEXT, family=FONT),
+        title=dict(text=f"Top {top_n} Countries by Revenue", font=dict(size=15, color=TEXT)),
+        height=330, margin=dict(l=55, r=25, t=55, b=65),
+        yaxis=dict(title="Revenue (£)", **AXIS_STYLE),
+        xaxis=dict(**AXIS_STYLE),
+    )
+    return fig
 
 
 def chart_rfm_donut_bar():
@@ -220,17 +251,18 @@ def chart_rfm_donut_bar():
         textposition="outside",
         textfont=dict(color=MUTED, size=11),
     ), row=1, col=2)
-
     fig.update_layout(
         paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
         font=dict(color=TEXT, family=FONT),
         title=dict(text="Customer Segments — RFM Analysis", font=dict(size=15, color=TEXT)),
-        showlegend=False,
-        height=370,
+        showlegend=False, height=370,
         margin=dict(l=55, r=25, t=70, b=40),
     )
-    fig.update_xaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
-    fig.update_yaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
+    # Use index-based axis updates for subplots (Plotly 6 safe)
+    fig.update_xaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0,
+                     zerolinecolor=BORDER)
+    fig.update_yaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0,
+                     zerolinecolor=BORDER)
     return fig
 
 
@@ -246,19 +278,19 @@ def chart_rfm_scatter():
     fig.update_layout(
         paper_bgcolor=BG_CARD, plot_bgcolor=BG_CARD,
         font=dict(color=TEXT, family=FONT),
-        title=dict(text="RFM Scatter — Recency vs Total Spend (bubble = frequency)",
+        title=dict(text="RFM Scatter — Recency vs Spend (bubble = frequency)",
                    font=dict(size=15, color=TEXT)),
         legend=dict(bgcolor=BG_CARD2, bordercolor=BORDER, borderwidth=1),
-        height=370,
-        margin=dict(l=55, r=25, t=55, b=45),
+        height=370, margin=dict(l=55, r=25, t=55, b=45),
     )
-    fig.update_xaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
-    fig.update_yaxes(gridcolor=BORDER, linecolor=BORDER, zerolinewidth=0)
+    fig.update_xaxes(**AXIS_STYLE)
+    fig.update_yaxes(**AXIS_STYLE)
     return fig
 
 
 def chart_heatmap():
-    day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    day_order = ["Monday", "Tuesday", "Wednesday", "Thursday",
+                 "Friday", "Saturday", "Sunday"]
     pivot = hourly.pivot_table(index="DayOfWeek", columns="Hour",
                                values="Revenue", aggfunc="sum")
     pivot = pivot.reindex([d for d in day_order if d in pivot.index])
@@ -274,26 +306,24 @@ def chart_heatmap():
         font=dict(color=TEXT, family=FONT),
         title=dict(text="Sales Heatmap — Revenue by Day & Hour",
                    font=dict(size=15, color=TEXT)),
-        xaxis=dict(title="Hour of Day", gridcolor=BORDER, linecolor=BORDER),
-        yaxis=dict(title="Day of Week",  gridcolor=BORDER, linecolor=BORDER),
-        height=330,
-        margin=dict(l=105, r=25, t=55, b=55),
+        height=330, margin=dict(l=110, r=25, t=55, b=55),
+        xaxis=dict(title="Hour of Day", **AXIS_STYLE),
+        yaxis=dict(title="Day of Week", **AXIS_STYLE),
     )
     return fig
 
 
-# ── UI Helpers ────────────────────────────────────────────────────────────────
+# ── UI helpers ────────────────────────────────────────────────────────────────
 def kpi_card(label, value, icon, color):
     return html.Div([
-        html.Div(icon,  style={"fontSize": "24px", "marginBottom": "6px"}),
-        html.Div(value, style={"fontSize": "19px", "fontWeight": "700",
-                               "color": color, "lineHeight": "1.1"}),
-        html.Div(label, style={"fontSize": "11px", "color": MUTED,
-                                "marginTop": "4px", "textTransform": "uppercase",
-                                "letterSpacing": "0.5px"}),
+        html.Div(icon,  style={"fontSize": "24px", "marginBottom": "5px"}),
+        html.Div(value, style={"fontSize": "18px", "fontWeight": "700",
+                               "color": color, "lineHeight": "1.2"}),
+        html.Div(label, style={"fontSize": "11px", "color": MUTED, "marginTop": "4px",
+                                "textTransform": "uppercase", "letterSpacing": "0.5px"}),
     ], style={
         "background": BG_CARD, "border": f"1px solid {BORDER}",
-        "borderRadius": "12px", "padding": "18px 12px",
+        "borderRadius": "12px", "padding": "16px 12px",
         "textAlign": "center", "flex": "1", "minWidth": "120px",
         "boxShadow": "0 3px 12px rgba(0,0,0,0.35)",
     })
@@ -311,17 +341,18 @@ def graph(fig):
     return dcc.Graph(figure=fig, config={"displayModeBar": False})
 
 
-# ── Tab pages ─────────────────────────────────────────────────────────────────
+# ── Pages ─────────────────────────────────────────────────────────────────────
 def page_overview():
     return html.Div([
         html.Div([
             kpi_card("Total Revenue",   kv("Total Revenue (£)"),   "💷", GREEN),
-            kpi_card("Total Orders",    kv("Total Orders"),          "📦", BLUE),
-            kpi_card("Customers",       kv("Unique Customers"),      "👥", PURPLE),
-            kpi_card("Products",        kv("Unique Products"),       "🛒", ORANGE),
-            kpi_card("Avg Order Value", kv("Avg Order Value (£)"),   "📊", YELLOW),
-            kpi_card("Top Country",     kv("Top Country"),           "🌍", GREEN),
-        ], style={"display": "flex", "gap": "12px", "flexWrap": "wrap", "marginBottom": "20px"}),
+            kpi_card("Total Orders",    kv("Total Orders"),         "📦", BLUE),
+            kpi_card("Customers",       kv("Unique Customers"),     "👥", PURPLE),
+            kpi_card("Products",        kv("Unique Products"),      "🛒", ORANGE),
+            kpi_card("Avg Order Value", kv("Avg Order Value (£)"),  "📊", YELLOW),
+            kpi_card("Top Country",     kv("Top Country"),          "🌍", GREEN),
+        ], style={"display": "flex", "gap": "12px", "flexWrap": "wrap",
+                  "marginBottom": "20px"}),
         card(graph(chart_revenue_trend())),
         html.Div([
             card(graph(chart_aov()),             mb="0"),
@@ -392,7 +423,7 @@ app.layout = html.Div([
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
         rel="stylesheet",
     ),
-    # Header
+    # ── Header ──
     html.Div([
         html.Div([
             html.Span("📈", style={"fontSize": "26px"}),
@@ -417,17 +448,23 @@ app.layout = html.Div([
         "justifyContent": "space-between", "alignItems": "center",
         "position": "sticky", "top": "0", "zIndex": "100",
     }),
-    # Tabs
+    # ── Tabs ──
     dcc.Tabs(id="main-tabs", value="overview",
-             style={"backgroundColor": BG_DARK, "borderBottom": f"1px solid {BORDER}"},
+             style={"backgroundColor": BG_DARK,
+                    "borderBottom": f"1px solid {BORDER}"},
              children=[
-                 dcc.Tab(label="  Overview",     value="overview",  style=TAB_BASE, selected_style=TAB_SEL),
-                 dcc.Tab(label="  Sales Trends", value="sales",     style=TAB_BASE, selected_style=TAB_SEL),
-                 dcc.Tab(label="  Products",     value="products",  style=TAB_BASE, selected_style=TAB_SEL),
-                 dcc.Tab(label="  Customers",    value="customers", style=TAB_BASE, selected_style=TAB_SEL),
-                 dcc.Tab(label="  Geography",    value="geo",       style=TAB_BASE, selected_style=TAB_SEL),
+                 dcc.Tab(label="Overview",     value="overview",
+                         style=TAB_BASE, selected_style=TAB_SEL),
+                 dcc.Tab(label="Sales Trends", value="sales",
+                         style=TAB_BASE, selected_style=TAB_SEL),
+                 dcc.Tab(label="Products",     value="products",
+                         style=TAB_BASE, selected_style=TAB_SEL),
+                 dcc.Tab(label="Customers",    value="customers",
+                         style=TAB_BASE, selected_style=TAB_SEL),
+                 dcc.Tab(label="Geography",    value="geo",
+                         style=TAB_BASE, selected_style=TAB_SEL),
              ]),
-    # Content
+    # ── Content ──
     html.Div(id="tab-content", style={
         "padding": "24px 28px",
         "minHeight": "calc(100vh - 110px)",
@@ -448,7 +485,8 @@ def render_tab(tab):
     return page_overview()
 
 
-@app.callback(Output("product-bar-chart", "figure"), Input("top-n-slider", "value"))
+@app.callback(Output("product-bar-chart", "figure"),
+              Input("top-n-slider", "value"))
 def update_products(n):
     return chart_products(n or 15)
 

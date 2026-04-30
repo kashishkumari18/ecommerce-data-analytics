@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Commerce Analytics Dashboard | Kashish Yadav</title>
+  <meta name="description" content="Interactive e-commerce analytics dashboard with RFM segmentation, sales trends, customer analysis and business recommendations from 9,994 orders."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><span class="logo-accent">E</span>-Commerce <span class="logo-tag">Analytics</span></div>
+    <nav class="header-nav">
+      <a href="#overview">Overview</a>
+      <a href="#sales">Sales</a>
+      <a href="#customers">Customers</a>
+      <a href="#insights">Insights</a>
+      <a href="#strategy">Strategy</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Real Dataset · Superstore Sales 2014–2017</div>
+    <h1>E-Commerce Sales<br/><span class="gradient-text">Intelligence Platform</span></h1>
+    <p class="hero-sub">End-to-end analytics on <strong>9,994 orders · 793 customers · 4 years</strong> of Superstore data — with RFM segmentation and actionable business strategy</p>
+    <div class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-num" id="kpi-sales">—</span><span class="kpi-label">Total Revenue</span></div>
+      <div class="kpi-card"><span class="kpi-num" id="kpi-orders">—</span><span class="kpi-label">Total Orders</span></div>
+      <div class="kpi-card"><span class="kpi-num" id="kpi-profit">—</span><span class="kpi-label">Total Profit</span></div>
+      <div class="kpi-card"><span class="kpi-num" id="kpi-customers">—</span><span class="kpi-label">Customers</span></div>
+      <div class="kpi-card"><span class="kpi-num" id="kpi-aov">—</span><span class="kpi-label">Avg Order Value</span></div>
+      <div class="kpi-card"><span class="kpi-num" id="kpi-margin">—</span><span class="kpi-label">Profit Margin</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: SALES OVERVIEW -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Step 3 — EDA</span>
+      <h2>Sales Overview</h2>
+      <p class="section-sub">Category performance, regional distribution, and year-over-year growth</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header"><span class="ci">📊</span><h3>Sales by Category</h3></div>
+        <div class="cw"><canvas id="catSalesChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">🌍</span><h3>Region-wise Sales</h3></div>
+        <div class="cw"><canvas id="regionPieChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">📈</span><h3>Year-over-Year Growth</h3></div>
+        <div class="cw"><canvas id="yoyChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: SALES TRENDS -->
+<section class="section section--alt" id="sales">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Step 3 & 5 — Trends</span>
+      <h2>Sales Trends & Seasonality</h2>
+      <p class="section-sub">Monthly revenue trends and quarterly seasonal patterns</p>
+    </div>
+    <div class="card full">
+      <div class="card-header"><span class="ci">📅</span><h3>Monthly Sales Trend (2014–2017)</h3><span class="badge">All Categories</span></div>
+      <div class="cw cw--tall"><canvas id="monthlyChart"></canvas></div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card">
+        <div class="card-header"><span class="ci">🌦</span><h3>Quarterly Seasonal Trends</h3><span class="badge">Year-by-Year</span></div>
+        <div class="cw"><canvas id="quarterlyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">🏆</span><h3>Top 10 Sub-Categories</h3></div>
+        <div class="cw"><canvas id="subCatChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: CUSTOMER ANALYSIS -->
+<section class="section" id="customers">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Step 4 — Customer Analysis</span>
+      <h2>Customer Segmentation & RFM</h2>
+      <p class="section-sub">RFM analysis segments customers by Recency, Frequency, and Monetary value</p>
+    </div>
+    <div class="rfm-legend">
+      <div class="rfm-def"><span class="rfm-dot" style="background:#1a73e8"></span><b>Champions</b> — Buy often, spent most, bought recently</div>
+      <div class="rfm-def"><span class="rfm-dot" style="background:#34a853"></span><b>Loyal Customers</b> — Consistent buyers with high value</div>
+      <div class="rfm-def"><span class="rfm-dot" style="background:#fbbc04"></span><b>Potential Loyalists</b> — Recent buyers with moderate frequency</div>
+      <div class="rfm-def"><span class="rfm-dot" style="background:#ea4335"></span><b>At Risk</b> — Good history but haven't bought recently</div>
+      <div class="rfm-def"><span class="rfm-dot" style="background:#9c27b0"></span><b>Lost</b> — Low scores across all RFM dimensions</div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><span class="ci">🎯</span><h3>Customer Segments by Count</h3></div>
+        <div class="cw"><canvas id="rfmPieChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">💰</span><h3>Revenue by Customer Segment</h3></div>
+        <div class="cw"><canvas id="rfmRevenueChart"></canvas></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card">
+        <div class="card-header"><span class="ci">👑</span><h3>Top 10 Customers by Revenue</h3></div>
+        <div class="cw cw--med"><canvas id="topCustChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">🏷</span><h3>Discount vs Profit Impact</h3></div>
+        <div class="cw cw--med"><canvas id="discountChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: INSIGHTS -->
+<section class="section section--alt" id="insights">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Step 5 — Advanced Insights</span>
+      <h2>Profit Margin & Regional Analysis</h2>
+      <p class="section-sub">Where is money being made — and lost?</p>
+    </div>
+    <div class="card full">
+      <div class="card-header"><span class="ci">📉</span><h3>Profit Margin % by Sub-Category</h3><span class="badge">Red = Losing Money</span></div>
+      <div class="cw cw--tall"><canvas id="marginChart"></canvas></div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card">
+        <div class="card-header"><span class="ci">🗺</span><h3>Top 15 States by Sales</h3></div>
+        <div class="cw cw--med"><canvas id="stateChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="ci">🚚</span><h3>Sales & Profit by Region</h3></div>
+        <div class="cw cw--med"><canvas id="regionBarChart"></canvas></div>
+      </div>
+    </div>
+    <div class="insights-grid" style="margin-top:32px">
+      <div class="insight-card" style="border-color:rgba(26,115,232,0.3)">
+        <div class="ins-icon">📊</div><h4>$2.3M Total Revenue</h4>
+        <p>Grew from $484K (2014) to $733K (2017) — a <strong>51% increase</strong> over 4 years.</p>
+      </div>
+      <div class="insight-card" style="border-color:rgba(234,67,53,0.3)">
+        <div class="ins-icon">⚠️</div><h4>Tables Sub-Category</h4>
+        <p>Tables generates <strong>deeply negative profit margin</strong> — the biggest profit drain in the dataset.</p>
+      </div>
+      <div class="insight-card" style="border-color:rgba(52,168,83,0.3)">
+        <div class="ins-icon">🏆</div><h4>Champions = 16% of Customers</h4>
+        <p>Champions (124 customers) contribute disproportionately high revenue. Retaining them is critical.</p>
+      </div>
+      <div class="insight-card" style="border-color:rgba(251,188,4,0.3)">
+        <div class="ins-icon">🎯</div><h4>Discounts Kill Profit</h4>
+        <p>Orders with <strong>>20% discount</strong> generate negative average profit. Discount policy needs urgent revision.</p>
+      </div>
+      <div class="insight-card" style="border-color:rgba(26,115,232,0.3)">
+        <div class="ins-icon">📅</div><h4>Q4 Dominates Every Year</h4>
+        <p>Q4 is the peak quarter across all 4 years. Q1 is consistently the weakest — an opportunity for off-season campaigns.</p>
+      </div>
+      <div class="insight-card" style="border-color:rgba(52,168,83,0.3)">
+        <div class="ins-icon">🌍</div><h4>West Region Leads</h4>
+        <p>West generates the highest sales & profit. California is the #1 state by revenue in the dataset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: STRATEGY -->
+<section class="section" id="strategy">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Step 6 — Business Strategy</span>
+      <h2>Business Recommendations</h2>
+      <p class="section-sub">8 data-backed strategies to increase revenue and improve customer retention</p>
+    </div>
+    <div class="recs-list" id="recs-list"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Built with <strong>Python · Pandas · Matplotlib · Chart.js</strong> | Real Superstore Dataset (9,994 orders)</p>
+    <p style="margin-top:8px">E-Commerce Data Analytics Project by <strong>Kashish Yadav</strong></p>
+  </div>
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
