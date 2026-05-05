@@ -123,7 +123,7 @@ Interactive web dashboard with 13 Chart.js charts covering all KPIs, RFM segment
 
 ## Author
 
-**Kashish Yadav**
+**Kashish Kumari**
 [![GitHub](https://img.shields.io/badge/GitHub-kashishkumari18-181717?style=flat&logo=github)](https://github.com/kashishkumari18)
 
 ---
